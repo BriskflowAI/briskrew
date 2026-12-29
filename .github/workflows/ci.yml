@@ -127,6 +127,8 @@ jobs:
       HRMS_REF: v16.62.0
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: briskrew-src
 
       - uses: actions/setup-python@v5
         with:
@@ -152,7 +154,7 @@ jobs:
           bench set-config -g redis_socketio redis://127.0.0.1:6379/2
           bench get-app --branch "$ERPNEXT_REF" erpnext https://github.com/frappe/erpnext
           bench get-app --branch "$HRMS_REF" hrms https://github.com/frappe/hrms
-          ln -s "$GITHUB_WORKSPACE" apps/briskrew
+          mv "$GITHUB_WORKSPACE/briskrew-src" apps/briskrew
           ./env/bin/pip install --quiet -e apps/briskrew
           printf "erpnext\nhrms\nbriskrew\n" >> sites/apps.txt
 
