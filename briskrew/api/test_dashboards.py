@@ -1,8 +1,9 @@
 import frappe
 from frappe.utils import getdate, nowdate
 
-from briskrew.api.dashboards import AREAS, _dynamic, _filters, get_overview
 from hrms.tests.utils import HRMSTestSuite
+
+from briskrew.api.dashboards import AREAS, _dynamic, _filters, get_overview
 
 
 class TestBriskrewDashboards(HRMSTestSuite):

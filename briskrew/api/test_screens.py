@@ -5,11 +5,12 @@ from frappe.utils import add_days, getdate, nowdate
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
+from hrms.tests.utils import HRMSTestSuite
+
 from briskrew.api.api import boot, doctype_perms, new_doc
 from briskrew.api.payroll import _diff_lines
 from briskrew.api.people import _next_event, get_directory, get_profile
 from briskrew.api.today import _away, get_today
-from hrms.tests.utils import HRMSTestSuite
 
 
 class TestBriskrewScreens(HRMSTestSuite):

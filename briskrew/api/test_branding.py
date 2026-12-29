@@ -1,7 +1,8 @@
 import frappe
 
-from briskrew.api import branding
 from hrms.tests.utils import HRMSTestSuite
+
+from briskrew.api import branding
 
 
 class TestBriskrewBranding(HRMSTestSuite):

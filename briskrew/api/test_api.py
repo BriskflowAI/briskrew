@@ -1,7 +1,8 @@
 import frappe
 
-from briskrew.api.api import access, unread_notifications
 from hrms.tests.utils import HRMSTestSuite
+
+from briskrew.api.api import access, unread_notifications
 
 
 class TestBriskrewApi(HRMSTestSuite):

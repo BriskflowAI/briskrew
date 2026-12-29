@@ -6,6 +6,8 @@ from frappe.utils import add_days, getdate, now_datetime
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
+from hrms.tests.utils import HRMSTestSuite
+
 from briskrew.api.attendance import (
 	LEGACY_SHIFT,
 	SHIFT,
@@ -20,7 +22,6 @@ from briskrew.api.attendance import (
 	team_day,
 	team_month,
 )
-from hrms.tests.utils import HRMSTestSuite
 
 COMPANY = "_Test Company"
 

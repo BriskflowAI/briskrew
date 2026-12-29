@@ -1,7 +1,8 @@
 import frappe
 
-from briskrew.api.home_layout import HOME_CARDS, get_home_layout, save_home_layout
 from hrms.tests.utils import HRMSTestSuite
+
+from briskrew.api.home_layout import HOME_CARDS, get_home_layout, save_home_layout
 
 USER = "home_layout_user@example.com"
 OTHER = "home_layout_other@example.com"

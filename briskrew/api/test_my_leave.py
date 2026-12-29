@@ -3,9 +3,10 @@ from frappe.utils import add_days, add_months, getdate, nowdate
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
-from briskrew.api.my_leave import apply, leave_types, preview, summary, withdraw
 from hrms.hr.doctype.leave_application.test_leave_application import make_allocation_record
 from hrms.tests.utils import HRMSTestSuite
+
+from briskrew.api.my_leave import apply, leave_types, preview, summary, withdraw
 
 PAID = "_Test My Leave Paid"
 UNPAID = "_Test My Leave Unpaid"

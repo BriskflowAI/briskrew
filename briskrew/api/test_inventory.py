@@ -3,6 +3,8 @@ from unittest.mock import patch
 import frappe
 from frappe.utils import flt
 
+from hrms.tests.utils import HRMSTestSuite
+
 from briskrew.api.api import boot
 from briskrew.api.demo_inventory import seed
 from briskrew.api.inventory import (
@@ -13,7 +15,6 @@ from briskrew.api.inventory import (
 	stock_levels,
 	stock_summary,
 )
-from hrms.tests.utils import HRMSTestSuite
 
 COMPANY = "_Test Company"
 

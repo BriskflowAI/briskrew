@@ -48,27 +48,60 @@ jobs:
     name: Frontend build and checks
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      FRAPPE_REF: v16.68.0
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out briskrew into apps/briskrew
+        uses: actions/checkout@v4
+        with:
+          path: apps/briskrew
+
+      - name: Check out Frappe v16.68.0 into apps/frappe
+        uses: actions/checkout@v4
+        with:
+          repository: frappe/frappe
+          ref: ${{ env.FRAPPE_REF }}
+          path: apps/frappe
+          fetch-depth: 1
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: Install and check frontend
-        working-directory: frontend
+      - name: Prepare minimal bench layout for island build
         run: |
-          if [ -f package.json ]; then
-            if [ -f package-lock.json ]; then
-              npm ci
-            else
-              npm install
-            fi
-            npm run build --if-present
-            npm run test --if-present
-          else
-            echo "frontend/package.json not present yet; skipping."
-          fi
+          mkdir -p sites/assets
+          ln -sfn "$GITHUB_WORKSPACE/apps/briskrew/briskrew/public" sites/assets/briskrew
+
+      - name: Enable Yarn
+        run: |
+          corepack enable
+          yarn --version
+
+      - name: Install and build islands
+        working-directory: apps/briskrew/frontend
+        env:
+          FRAPPE_BENCH_ROOT: ${{ github.workspace }}
+        run: |
+          yarn install
+          yarn build
+
+      - name: Verify all 12 built islands in assets.json
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          assets_path = Path("sites/assets/assets.json")
+          assert assets_path.is_file(), f"Missing {assets_path}"
+          assets = json.loads(assets_path.read_text(encoding="utf-8"))
+          island_keys = sorted(k for k in assets if k.startswith("briskrew.") and k.endswith(".island.js"))
+          print(f"Built {len(island_keys)} island bundles:", island_keys)
+          assert len(island_keys) == 12, f"Expected 12 islands, got {len(island_keys)}"
+          for key in island_keys:
+              rel = assets[key].lstrip("/")
+              assert (Path("sites") / rel).is_file(), f"Missing built file for {key}: sites/{rel}"
+          PY
 
   bench-test:
     name: Frappe v16.68.0 install and island tests
@@ -122,6 +155,13 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" apps/briskrew
           ./env/bin/pip install --quiet -e apps/briskrew
           printf "erpnext\nhrms\nbriskrew\n" >> sites/apps.txt
+
+      - name: Build briskrew Vue Islands on bench
+        working-directory: frappe-bench/apps/briskrew/frontend
+        run: |
+          corepack enable
+          yarn install
+          yarn build
 
       - name: Create site, install briskrew, and verify pages & tests
         working-directory: frappe-bench

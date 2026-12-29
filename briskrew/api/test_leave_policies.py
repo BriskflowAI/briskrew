@@ -3,8 +3,9 @@ from frappe.utils import add_days, add_months, get_first_day, nowdate
 
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
-from briskrew.api.leave_policies import assign, get_candidates, get_overview, save_leave_type, save_policy
 from hrms.tests.utils import HRMSTestSuite
+
+from briskrew.api.leave_policies import assign, get_candidates, get_overview, save_leave_type, save_policy
 
 
 class TestBriskrewLeavePolicies(HRMSTestSuite):
