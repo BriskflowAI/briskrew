@@ -156,7 +156,17 @@ jobs:
           bench get-app --branch "$HRMS_REF" hrms https://github.com/frappe/hrms
           mv "$GITHUB_WORKSPACE/briskrew-src" apps/briskrew
           ./env/bin/pip install --quiet -e apps/briskrew
-          printf "erpnext\nhrms\nbriskrew\n" >> sites/apps.txt
+          python3 - <<'PY'
+          from pathlib import Path
+
+          apps_txt = Path("sites/apps.txt")
+          existing = [line.strip() for line in apps_txt.read_text(encoding="utf-8").splitlines() if line.strip()]
+          for app in ("frappe", "erpnext", "hrms", "briskrew"):
+              if app not in existing:
+                  existing.append(app)
+          apps_txt.write_text("\n".join(existing) + "\n", encoding="utf-8")
+          print("sites/apps.txt ->", existing)
+          PY
 
       - name: Build briskrew Vue Islands on bench
         working-directory: frappe-bench/apps/briskrew/frontend
@@ -168,16 +178,18 @@ jobs:
       - name: Create site, install briskrew, and verify pages & tests
         working-directory: frappe-bench
         run: |
+          mariadb --host 127.0.0.1 --port 3306 -u root -proot \
+            -e "SET GLOBAL character_set_server = 'utf8mb4'; SET GLOBAL collation_server = 'utf8mb4_unicode_ci';"
           bench new-site test_site \
             --mariadb-root-password root \
             --admin-password admin \
             --db-root-username root \
             --db-root-password root \
-            --no-mariadb-socket \
+            --mariadb-user-host-login-scope='%' \
             --install-app erpnext \
             --install-app hrms \
             --install-app briskrew
           bench --site test_site set-config developer_mode 1
+          bench --site test_site set-config -p allow_tests true
           bench --site test_site migrate
           bench --site test_site run-tests --app briskrew
-          bench --site test_site execute "import frappe; print(frappe.get_all('Page', filters={'module': 'Briskrew'}, pluck='name'))"

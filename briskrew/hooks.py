@@ -71,7 +71,7 @@ after_install = "briskrew.install.after_install"
 
 doc_events = {
 	"Employee": {
-		"before_save": "briskrew.api.approvers.set_default_approvers",
+		"validate": "briskrew.api.approvers.set_default_approvers",
 	},
 	"Leave Application": {
 		"before_validate": "briskrew.api.approvers.set_request_approver",

@@ -73,3 +73,28 @@ class TestBriskrewScope(IntegrationTestCase):
 		self.assertIn("/assets/briskrew/css/briskrew-tokens.css", app_css)
 		self.assertIn("/assets/briskrew/css/briskrew-desk.css", app_css)
 		self.assertTrue(os.path.isfile(APP_ROOT / "briskrew" / "public" / "css" / "briskrew-desk.css"))
+
+	def test_all_twelve_pages_installed_in_site(self):
+		expected = {
+			"briskrew-home": "briskrew.home",
+			"briskrew-inbox": "briskrew.inbox",
+			"briskrew-my-leave": "briskrew.my_leave",
+			"briskrew-apply-leave": "briskrew.apply_leave",
+			"briskrew-attendance": "briskrew.attendance",
+			"briskrew-people": "briskrew.people",
+			"briskrew-leave-policies": "briskrew.leave_policies",
+			"briskrew-payroll-review": "briskrew.payroll_review",
+			"briskrew-stock-levels": "briskrew.stock_levels",
+			"briskrew-item-profile": "briskrew.item_profile",
+			"briskrew-asset-register": "briskrew.asset_register",
+			"briskrew-asset-profile": "briskrew.asset_profile",
+		}
+		rows = frappe.get_all(
+			"Page",
+			filters={"module": "Briskrew"},
+			fields=["name", "type", "island"],
+		)
+		installed = {row.name: (row.type, row.island) for row in rows}
+		self.assertEqual(set(installed), set(expected))
+		for name, island in expected.items():
+			self.assertEqual(installed[name], ("Frappe UI", island))
