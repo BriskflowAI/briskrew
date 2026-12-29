@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:host {
+		@apply font-body text-ink antialiased;
+	}
+	h1,
+	h2,
+	h3 {
+		@apply font-display font-bold;
+		letter-spacing: -0.02em;
+	}
+	:focus-visible {
+		outline: 2px solid theme("colors.acc.DEFAULT");
+		outline-offset: 2px;
+	}
+}
+
+@layer components {
+	.kicker {
+		@apply text-[11.5px] font-semibold uppercase tracking-[0.12em] text-mut;
+	}
+	.btn {
+		@apply inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-[13.5px] font-semibold transition-colors;
+	}
+	.btn-ghost {
+		@apply btn border-line bg-surf text-ink hover:bg-side;
+	}
+	.btn-ink {
+		@apply btn border-ink bg-ink text-surf hover:bg-ink-nav;
+	}
+	/* Keyboard shortcut hint inside a button */
+	.kbd {
+		@apply ml-1.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded border border-current px-1 font-body text-[10.5px] font-semibold leading-none opacity-60;
+	}
+	/* Frosted pill on the check-in card's sky wash */
+	.frost {
+		@apply rounded-full border border-white/70 bg-white/55 px-3 py-1.5 text-[12.5px] font-semibold backdrop-blur;
+	}
+	.chip {
+		@apply inline-flex items-center whitespace-nowrap rounded-[5px] px-2 py-0.5 text-xs font-semibold;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		animation: none !important;
+		transition: none !important;
+	}
+}

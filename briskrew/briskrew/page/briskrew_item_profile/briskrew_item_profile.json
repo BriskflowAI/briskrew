@@ -1,0 +1,31 @@
+{
+ "content": null,
+ "creation": "2026-12-29 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "island": "briskrew.item_profile",
+ "modified": "2026-12-29 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Briskrew",
+ "name": "briskrew-item-profile",
+ "owner": "Administrator",
+ "page_name": "briskrew-item-profile",
+ "roles": [
+  {
+   "role": "Stock User"
+  },
+  {
+   "role": "Stock Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Item Profile",
+ "type": "Frappe UI"
+}

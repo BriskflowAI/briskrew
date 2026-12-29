@@ -1,0 +1,34 @@
+{
+ "content": null,
+ "creation": "2026-12-29 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "island": "briskrew.asset_profile",
+ "modified": "2026-12-29 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Briskrew",
+ "name": "briskrew-asset-profile",
+ "owner": "Administrator",
+ "page_name": "briskrew-asset-profile",
+ "roles": [
+  {
+   "role": "Accounts User"
+  },
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "HR Manager"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Asset Profile",
+ "type": "Frappe UI"
+}

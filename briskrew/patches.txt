@@ -1,0 +1,1 @@
+briskrew.patches.v1_0.apply_briskrew_branding

@@ -1,0 +1,32 @@
+.DS_Store
+*.pyc
+*.pyo
+*.egg-info
+*.swp
+*~
+tags
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / frontend build artifacts
+node_modules/
+dist/
+build/
+*debug.log
+.npm
+.pnpm-store
+
+# Generated assets / islands output
+briskrew/public/dist/
+briskrew/public/node_modules/
+briskrew/public/islands/
+
+# Editor / local env
+.vscode/
+.vs/
+.idea/
+.env
+.env.local
+*.local

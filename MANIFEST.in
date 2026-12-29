@@ -1,0 +1,18 @@
+include MANIFEST.in
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include briskrew *.css
+recursive-include briskrew *.csv
+recursive-include briskrew *.html
+recursive-include briskrew *.ico
+recursive-include briskrew *.jpg
+recursive-include briskrew *.js
+recursive-include briskrew *.json
+recursive-include briskrew *.md
+recursive-include briskrew *.png
+recursive-include briskrew *.py
+recursive-include briskrew *.svg
+recursive-include briskrew *.txt
+recursive-exclude briskrew *.pyc

@@ -1,0 +1,202 @@
+/* briskrew Layer 1 Desk Theme — Frappe v16.68.0 Espresso CSS variable mapping
+ * Pure CSS only: zero JS overrides. Scoped light surfaces to :root, [data-theme="light"]
+ * so [data-theme="dark"] stays legible.
+ */
+
+:root,
+[data-theme="light"] {
+	/* Typography */
+	--font-stack: var(--brisk-font-sans);
+
+	/* Brand / Primary */
+	--primary: var(--brisk-acc);
+	--primary-color: var(--brisk-acc);
+	--subtle-accent: var(--brisk-acc-tint);
+
+	/* Core Surfaces */
+	--bg-color: var(--brisk-paper);
+	--fg-color: var(--brisk-surf);
+	--card-bg: var(--brisk-surf);
+	--subtle-fg: var(--brisk-side);
+	--navbar-bg: var(--brisk-surf);
+	--control-bg: var(--brisk-paper);
+	--control-bg-on-gray: var(--brisk-surf);
+
+	/* Core Text */
+	--text-color: var(--brisk-ink);
+	--text-muted: var(--brisk-mut);
+	--text-light: var(--brisk-ink-navtext);
+	--heading-color: var(--brisk-ink);
+
+	/* Borders */
+	--border-color: var(--brisk-line-2);
+	--dark-border-color: var(--brisk-line);
+	--table-border-color: var(--brisk-line-2);
+
+	/* Frappe v16 Espresso Surfaces */
+	--surface-base: var(--brisk-paper);
+	--surface-gray-1: var(--brisk-surf);
+	--surface-gray-2: var(--brisk-paper);
+	--surface-gray-3: var(--brisk-side);
+	--surface-gray-4: var(--brisk-line-2);
+	--surface-gray-5: var(--brisk-line);
+	--surface-gray-6: #C2CBE0;
+	--surface-gray-7: var(--brisk-ink-navtext);
+	--surface-gray-8: var(--brisk-mut);
+	--surface-gray-9: var(--brisk-ink-2);
+	--surface-gray-10: var(--brisk-ink);
+	--surface-sidebar: var(--brisk-side);
+	--surface-elevation-1: var(--brisk-surf);
+	--surface-elevation-2: var(--brisk-surf);
+	--surface-elevation-3: var(--brisk-surf);
+
+	/* Frappe v16 Espresso Ink Scale */
+	--ink-gray-1: #FDFDFF;
+	--ink-gray-2: var(--brisk-line-2);
+	--ink-gray-3: var(--brisk-line);
+	--ink-gray-4: var(--brisk-ink-navtext);
+	--ink-gray-5: #7882A4;
+	--ink-gray-6: var(--brisk-mut);
+	--ink-gray-7: var(--brisk-ink-2);
+	--ink-gray-8: var(--brisk-ink-nav);
+	--ink-gray-9: var(--brisk-ink);
+
+	/* Frappe v16 Espresso Outlines */
+	--outline-gray-1: var(--brisk-line-2);
+	--outline-gray-2: var(--brisk-line);
+	--outline-gray-3: #C2CBE0;
+	--outline-gray-4: var(--brisk-ink-navtext);
+	--outline-gray-5: var(--brisk-mut);
+
+	/* Semantic Color Ramp */
+	--blue-100: var(--brisk-acc-tint);
+	--blue-500: var(--brisk-acc);
+	--blue-600: var(--brisk-acc-hover);
+	--green-600: var(--brisk-pos);
+	--red-500: var(--brisk-neg);
+	--amber-600: var(--brisk-warn);
+
+	/* Button & Focus Tokens */
+	--btn-primary: var(--brisk-acc);
+	--btn-default-bg: var(--brisk-surf);
+	--btn-default-hover-bg: var(--brisk-side);
+	--shadow-base: var(--brisk-shadow-sm);
+	--shadow-md: var(--brisk-shadow-md);
+	--shadow-lg: var(--brisk-shadow-lg);
+}
+
+/* Dark mode: keep brand accents legible without forcing light surfaces */
+[data-theme="dark"] {
+	--font-stack: var(--brisk-font-sans);
+	--primary: #6D7EFF;
+	--primary-color: #6D7EFF;
+	--btn-primary: #6D7EFF;
+	--blue-500: #6D7EFF;
+	--blue-600: #5163F2;
+}
+
+/* Base font smoothing */
+body {
+	font-family: var(--font-stack);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Light-mode additive Desk polish */
+:root .navbar,
+[data-theme="light"] .navbar {
+	background-color: var(--brisk-surf);
+	border-bottom: 1px solid var(--brisk-line-2);
+	box-shadow: var(--brisk-shadow-sm);
+}
+
+:root .desk-sidebar,
+:root .layout-side-section,
+[data-theme="light"] .desk-sidebar,
+[data-theme="light"] .layout-side-section {
+	background-color: var(--brisk-side);
+	border-right-color: var(--brisk-line-2);
+}
+
+:root .desk-sidebar .standard-sidebar-item.selected,
+[data-theme="light"] .desk-sidebar .standard-sidebar-item.selected {
+	background-color: var(--brisk-acc-tint);
+	color: var(--brisk-acc);
+	font-weight: 600;
+}
+
+:root .page-head,
+[data-theme="light"] .page-head {
+	background-color: var(--brisk-paper);
+	border-bottom: 1px solid var(--brisk-line-2);
+}
+
+.page-head .title-text {
+	font-family: var(--brisk-font-display);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.btn-primary {
+	background-color: var(--brisk-acc);
+	border-color: var(--brisk-acc);
+	color: #FDFDFF;
+	border-radius: var(--brisk-radius-md);
+	font-weight: 600;
+	transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+	background-color: var(--brisk-acc-hover);
+	border-color: var(--brisk-acc-hover);
+	color: #FDFDFF;
+}
+
+.btn-primary:focus-visible,
+.form-control:focus-visible {
+	outline: 2px solid var(--brisk-acc);
+	outline-offset: 2px;
+}
+
+:root .frappe-card,
+[data-theme="light"] .frappe-card {
+	background-color: var(--brisk-surf);
+	border: 1px solid var(--brisk-line-2);
+	border-radius: var(--brisk-radius-lg);
+	box-shadow: var(--brisk-shadow-sm);
+}
+
+:root .list-row-container,
+[data-theme="light"] .list-row-container {
+	border-bottom-color: var(--brisk-line-2);
+	transition: background-color 100ms ease;
+}
+
+:root .list-row-container:hover,
+[data-theme="light"] .list-row-container:hover {
+	background-color: var(--brisk-paper);
+}
+
+:root .form-section,
+[data-theme="light"] .form-section {
+	border-color: var(--brisk-line-2);
+}
+
+:root .form-section .section-head,
+[data-theme="light"] .form-section .section-head {
+	color: var(--brisk-ink);
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+/* Signature lime accent bar on active page head / brand badge */
+[data-page-route^="briskrew-"] .page-head {
+	border-bottom: 2px solid var(--brisk-line-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btn-primary,
+	.list-row-container {
+		transition: none !important;
+	}
+}

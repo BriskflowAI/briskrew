@@ -1,0 +1,48 @@
+/* briskrew Layer 1 Design Tokens — Cobalt & Lime */
+
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap");
+
+:root {
+	/* Surfaces */
+	--brisk-paper: #F2F4F9;
+	--brisk-side: #E7EBF4;
+	--brisk-surf: #FDFDFF;
+
+	/* Ink / Typography */
+	--brisk-ink: #0E1433;
+	--brisk-ink-2: #394264;
+	--brisk-ink-nav: #1F2750;
+	--brisk-ink-navtext: #9AA3C7;
+	--brisk-mut: #5A6384;
+
+	/* Borders / Lines */
+	--brisk-line: #D5DBE8;
+	--brisk-line-2: #E5E9F2;
+
+	/* Brand Accents */
+	--brisk-acc: #2B3FE0;
+	--brisk-acc-tint: #E2E6FF;
+	--brisk-acc-hover: #1C2BA8;
+	--brisk-lime: #C9F24B;
+
+	/* Semantic Status */
+	--brisk-pos: #16794A;
+	--brisk-pos-tint: #DAF3E5;
+	--brisk-neg: #C0262D;
+	--brisk-neg-tint: #FCE0E1;
+	--brisk-warn: #8A5700;
+	--brisk-warn-tint: #FFEFC4;
+	--brisk-warn-bar: #E9A23B;
+
+	/* Typography */
+	--brisk-font-sans: 'Geist Variable', 'InterVariable', 'Inter', system-ui, sans-serif;
+	--brisk-font-display: 'Geist Variable', 'Geist', 'InterVariable', 'Inter', system-ui, sans-serif;
+
+	/* Shape & Elevation */
+	--brisk-radius-sm: 6px;
+	--brisk-radius-md: 8px;
+	--brisk-radius-lg: 12px;
+	--brisk-shadow-sm: 0 1px 2px rgba(14, 20, 51, 0.04);
+	--brisk-shadow-md: 0 4px 12px -4px rgba(14, 20, 51, 0.08), 0 1px 3px rgba(14, 20, 51, 0.04);
+	--brisk-shadow-lg: 0 12px 32px -12px rgba(14, 20, 51, 0.16), 0 2px 6px rgba(14, 20, 51, 0.06);
+}
