@@ -190,6 +190,6 @@ jobs:
             --install-app hrms \
             --install-app briskrew
           bench --site test_site set-config developer_mode 1
-          bench --site test_site set-config -p allow_tests true
+          bench --site test_site set-config allow_tests 1
           bench --site test_site migrate
           bench --site test_site run-tests --app briskrew

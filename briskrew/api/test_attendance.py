@@ -122,12 +122,13 @@ class TestBriskrewAttendance(HRMSTestSuite):
 		self.assertRaises(frappe.ValidationError, check, "IN")
 
 	def test_hours_count_an_open_check_in_until_now(self):
-		now = now_datetime()
+		now = datetime.combine(getdate(now_datetime()), time(15, 0))
 		self._log(self.employee, "IN", now - timedelta(hours=3))
 		self._log(self.employee, "OUT", now - timedelta(hours=2))
 		self._log(self.employee, "IN", now - timedelta(minutes=30))
 		frappe.set_user(self.user)
-		state = my_checkin()
+		with patch("briskrew.api.attendance.now_datetime", return_value=now):
+			state = my_checkin()
 		self.assertEqual(state["next"], "OUT")
 		self.assertAlmostEqual(state["hours"], 1.5, delta=0.05)
 		# The timer counts from the check-in that is still open, not from the first of the day
@@ -240,12 +241,13 @@ class TestBriskrewAttendance(HRMSTestSuite):
 	def test_team_day(self):
 		out = make_employee("checkin_team_out@example.com", COMPANY)
 		apply_attendance_setup()  # both get the flexible shift
-		now = now_datetime()
+		now = datetime.combine(getdate(now_datetime()), time(15, 0))
 		self._log(self.employee, "IN", now - timedelta(minutes=20))
 		self._log(out, "IN", now - timedelta(minutes=50))
 		self._log(out, "OUT", now - timedelta(minutes=30))
 
-		day = team_day(company=COMPANY)
+		with patch("briskrew.api.attendance.now_datetime", return_value=now):
+			day = team_day(date=str(now.date()), company=COMPANY)
 		rows = {r["employee"]: r for r in day["rows"]}
 		self.assertEqual(rows[self.employee]["status"], "in")
 		self.assertFalse(rows[self.employee]["short"])  # still checked in: the day isn't over
@@ -255,17 +257,19 @@ class TestBriskrewAttendance(HRMSTestSuite):
 		self.assertEqual(day["summary"]["short"], 1)
 
 	def test_the_check_in_card_flags_a_short_day_once_out(self):
-		now = now_datetime()
+		now = datetime.combine(getdate(now_datetime()), time(15, 0))
 		self._log(self.employee, "IN", now - timedelta(hours=5))
 		frappe.set_user(self.user)
-		self.assertFalse(my_checkin()["short"])  # still in
-		self.assertEqual(my_checkin()["target_hours"], 9)
-		self.assertEqual(my_checkin()["absent_below"], 3)
+		with patch("briskrew.api.attendance.now_datetime", return_value=now):
+			self.assertFalse(my_checkin()["short"])  # still in
+			self.assertEqual(my_checkin()["target_hours"], 9)
+			self.assertEqual(my_checkin()["absent_below"], 3)
 
 		frappe.set_user("Administrator")
 		self._log(self.employee, "OUT", now - timedelta(hours=1))
 		frappe.set_user(self.user)
-		state = my_checkin()
+		with patch("briskrew.api.attendance.now_datetime", return_value=now):
+			state = my_checkin()
 		self.assertTrue(state["short"])
 		self.assertAlmostEqual(state["hours"], 4, delta=0.05)
 
@@ -369,8 +373,10 @@ class TestBriskrewAttendance(HRMSTestSuite):
 		self.assertTrue(rows[other]["short"])
 
 		# Today's open check-in still tracks live hours without missing_out.
-		self._log(other, "IN", now - timedelta(minutes=30))
-		today_rows = {r["employee"]: r for r in team_day(company=COMPANY)["rows"]}
+		today_now = datetime.combine(getdate(now), time(15, 0))
+		self._log(other, "IN", today_now - timedelta(minutes=30))
+		with patch("briskrew.api.attendance.now_datetime", return_value=today_now):
+			today_rows = {r["employee"]: r for r in team_day(date=str(today_now.date()), company=COMPANY)["rows"]}
 		self.assertFalse(today_rows[other]["missing_out"])
 		self.assertGreater(today_rows[other]["hours"], 0.4)
 		self.assertFalse(today_rows[other]["short"])
