@@ -21,6 +21,7 @@ await buildIslands({
 		"briskrew.asset_register": "./src/islands/asset_register.island.js",
 		"briskrew.asset_profile": "./src/islands/asset_profile.island.js",
 	},
+	tailwindPlugins: ["../../tailwind-briskrew.mjs"],
 	production,
 	watch,
 });
