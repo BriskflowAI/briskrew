@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "name": "briskrew",
+  "description": "Modern HR, Stock and Assets UI built with Vue Islands for Frappe v16",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "postinstall": "cd frontend && yarn install --check-files",
+    "build": "cd frontend && yarn build"
+  }
+}

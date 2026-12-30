@@ -169,11 +169,22 @@ jobs:
           PY
 
       - name: Build briskrew Vue Islands on bench
-        working-directory: frappe-bench/apps/briskrew/frontend
+        working-directory: frappe-bench
         run: |
           corepack enable
-          yarn install
-          yarn build
+          bench build --app briskrew
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          assets = json.loads(Path("sites/assets/assets.json").read_text(encoding="utf-8"))
+          keys = sorted(k for k in assets if k.startswith("briskrew.") and k.endswith(".island.js"))
+          print(f"Built {len(keys)} islands via bench build:", keys)
+          assert len(keys) == 12, f"Expected 12 islands, got {len(keys)}"
+          for key in keys:
+              rel = assets[key].lstrip("/")
+              assert (Path("sites") / rel).is_file(), f"Missing {rel}"
+          PY
 
       - name: Create site, install briskrew, and verify pages & tests
         working-directory: frappe-bench
