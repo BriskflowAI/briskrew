@@ -5,14 +5,14 @@ app_description = "Modern HR, Stock and Assets UI built with Vue Islands for Fra
 app_license = "GNU General Public License (v3)"
 required_apps = ["frappe/hrms", "frappe/erpnext"]
 app_logo_url = "/assets/briskrew/images/mark.svg"
-app_home = "/app/briskrew-home"
+app_home = "/desk/briskrew-home"
 
 add_to_apps_screen = [
 	{
 		"name": "briskrew",
 		"logo": "/assets/briskrew/images/mark.svg",
 		"title": "briskrew",
-		"route": "/app/briskrew-home",
+		"route": "/desk/briskrew-home",
 		"setup_wizard_text": "Let's build a workplace your team will love.",
 		"has_permission": "hrms.hr.utils.check_app_permission",
 		"sequence_id": 2,
@@ -43,11 +43,11 @@ website_context = {
 # ----------
 
 role_home_page = {
-	"HR Manager": "app/briskrew-home",
-	"HR User": "app/briskrew-home",
-	"Leave Approver": "app/briskrew-home",
-	"Expense Approver": "app/briskrew-home",
-	"Employee": "app/briskrew-home",
+	"HR Manager": "desk/briskrew-home",
+	"HR User": "desk/briskrew-home",
+	"Leave Approver": "desk/briskrew-home",
+	"Expense Approver": "desk/briskrew-home",
+	"Employee": "desk/briskrew-home",
 }
 
 # Footer line on outgoing emails (see templates/emails/email_footer.html).

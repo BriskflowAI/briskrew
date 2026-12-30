@@ -355,9 +355,9 @@ function withQuery(path, params) {
 	const qs = new URLSearchParams(entries.map(([k, v]) => [k, String(v)])).toString();
 	return `${path}?${qs}`;
 }
-const listUrl = (dt, params) => withQuery(`/app/${slugify(dt)}`, params);
-const docUrl = (dt, name, params) => withQuery(`/app/${slugify(dt)}/${encodeURIComponent(name)}`, params);
-const newDocUrl = (dt, params) => withQuery(`/app/${slugify(dt)}/new-${slugify(dt)}`, params);
+const listUrl = (dt, params) => withQuery(`/desk/${slugify(dt)}`, params);
+const docUrl = (dt, name, params) => withQuery(`/desk/${slugify(dt)}/${encodeURIComponent(name)}`, params);
+const newDocUrl = (dt, params) => withQuery(`/desk/${slugify(dt)}/new-${slugify(dt)}`, params);
 const isModifiedClick = (e) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
 
 function onNav(e, url) {

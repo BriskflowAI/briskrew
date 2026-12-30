@@ -399,9 +399,9 @@ function withQuery(path, params) {
 	const qs = new URLSearchParams(entries.map(([k, v]) => [k, String(v)])).toString();
 	return `${path}?${qs}`;
 }
-const docUrl = (dt, name) => `/app/${slugify(dt)}/${encodeURIComponent(name)}`;
-const newDocUrl = (dt, params) => withQuery(`/app/${slugify(dt)}/new-${slugify(dt)}`, params);
-const itemProfileUrl = (code) => `/app/briskrew-item-profile/${encodeURIComponent(code)}`;
+const docUrl = (dt, name) => `/desk/${slugify(dt)}/${encodeURIComponent(name)}`;
+const newDocUrl = (dt, params) => withQuery(`/desk/${slugify(dt)}/new-${slugify(dt)}`, params);
+const itemProfileUrl = (code) => `/desk/briskrew-item-profile/${encodeURIComponent(code)}`;
 const isModifiedClick = (e) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
 
 function onNav(e, url) {

@@ -40,24 +40,24 @@ function safeHost(explicitHost) {
 export function islandHref(pageSlug, subRoute = [], query = {}) {
 	const slug = slugify(pageSlug);
 	const parts = normalizeSubRoute(subRoute);
-	const base = parts.length ? `/app/${slug}/${parts.join("/")}` : `/app/${slug}`;
+	const base = parts.length ? `/desk/${slug}/${parts.join("/")}` : `/desk/${slug}`;
 	return `${base}${buildQuery(query)}`;
 }
 
 export function docHref(doctype, name, query = {}) {
 	const slug = slugify(doctype);
 	if (!name || name === "new") {
-		return `/app/${slug}/new-${slug}-1${buildQuery(query)}`;
+		return `/desk/${slug}/new-${slug}-1${buildQuery(query)}`;
 	}
-	return `/app/${slug}/${encodeURIComponent(String(name))}${buildQuery(query)}`;
+	return `/desk/${slug}/${encodeURIComponent(String(name))}${buildQuery(query)}`;
 }
 
 export function listHref(doctype, query = {}) {
-	return `/app/${slugify(doctype)}${buildQuery(query)}`;
+	return `/desk/${slugify(doctype)}${buildQuery(query)}`;
 }
 
 export function reportHref(report, query = {}) {
-	return `/app/query-report/${encodeURIComponent(String(report || ""))}${buildQuery(query)}`;
+	return `/desk/query-report/${encodeURIComponent(String(report || ""))}${buildQuery(query)}`;
 }
 
 function navigateTo(url, routeParts, query, explicitHost) {

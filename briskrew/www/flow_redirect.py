@@ -5,25 +5,25 @@ import frappe
 no_cache = 1
 
 EXACT_ROUTES = {
-	"": "/app/briskrew-home",
-	"inbox": "/app/briskrew-inbox",
-	"leave": "/app/briskrew-my-leave",
-	"leave/apply": "/app/briskrew-apply-leave",
-	"attendance": "/app/briskrew-attendance",
-	"people": "/app/briskrew-people",
-	"leave-policies": "/app/briskrew-leave-policies",
-	"payroll-review": "/app/briskrew-payroll-review",
-	"stock-levels": "/app/briskrew-stock-levels",
-	"asset-register": "/app/briskrew-asset-register",
-	"org-chart": "/app/organizational-chart",
-	"team-updates": "/app/team-updates",
+	"": "/desk/briskrew-home",
+	"inbox": "/desk/briskrew-inbox",
+	"leave": "/desk/briskrew-my-leave",
+	"leave/apply": "/desk/briskrew-apply-leave",
+	"attendance": "/desk/briskrew-attendance",
+	"people": "/desk/briskrew-people",
+	"leave-policies": "/desk/briskrew-leave-policies",
+	"payroll-review": "/desk/briskrew-payroll-review",
+	"stock-levels": "/desk/briskrew-stock-levels",
+	"asset-register": "/desk/briskrew-asset-register",
+	"org-chart": "/desk/organizational-chart",
+	"team-updates": "/desk/team-updates",
 }
 
 PREFIX_ROUTES = (
-	("payroll-review/", "/app/briskrew-payroll-review/"),
-	("payroll/", "/app/briskrew-payroll-review/"),
-	("item/", "/app/briskrew-item-profile/"),
-	("asset/", "/app/briskrew-asset-profile/"),
+	("payroll-review/", "/desk/briskrew-payroll-review/"),
+	("payroll/", "/desk/briskrew-payroll-review/"),
+	("item/", "/desk/briskrew-item-profile/"),
+	("asset/", "/desk/briskrew-asset-profile/"),
 )
 
 
@@ -33,10 +33,10 @@ def _doctype_to_slug(doctype: str) -> str:
 
 
 def resolve_flow_target(path: str) -> str:
-	"""Map a legacy /flow path onto its Desk /app/* target."""
+	"""Map a legacy /flow path onto its Desk /desk/* target."""
 	raw = (path or "").strip()
 	if raw == "/flow" or raw == "/flow/":
-		return "/app/briskrew-home"
+		return "/desk/briskrew-home"
 	if raw.startswith("/flow/"):
 		subpath = raw[len("/flow/") :].strip("/")
 	else:
@@ -59,15 +59,15 @@ def resolve_flow_target(path: str) -> str:
 			slug = _doctype_to_slug(parts[0])
 			if slug:
 				if len(parts) == 2 and parts[1]:
-					return f"/app/{slug}/{quote(unquote(parts[1]), safe='')}"
-				return f"/app/{slug}"
+					return f"/desk/{slug}/{quote(unquote(parts[1]), safe='')}"
+				return f"/desk/{slug}"
 
 	if subpath.startswith("report/"):
 		report = subpath[len("report/") :].strip("/")
 		if report:
-			return f"/app/query-report/{quote(unquote(report), safe='')}"
+			return f"/desk/query-report/{quote(unquote(report), safe='')}"
 
-	return "/app/briskrew-home"
+	return "/desk/briskrew-home"
 
 
 def get_context(context):

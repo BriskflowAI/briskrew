@@ -337,13 +337,13 @@ function withQuery(path, params) {
 	const qs = new URLSearchParams(entries.map(([k, v]) => [k, String(v)])).toString();
 	return `${path}?${qs}`;
 }
-const listUrl = (dt, params) => withQuery(`/app/${slugify(dt)}`, params);
-const docUrl = (dt, name) => `/app/${slugify(dt)}/${encodeURIComponent(name)}`;
-const newDocUrl = (dt, params) => withQuery(`/app/${slugify(dt)}/new-${slugify(dt)}`, params);
+const listUrl = (dt, params) => withQuery(`/desk/${slugify(dt)}`, params);
+const docUrl = (dt, name) => `/desk/${slugify(dt)}/${encodeURIComponent(name)}`;
+const newDocUrl = (dt, params) => withQuery(`/desk/${slugify(dt)}/new-${slugify(dt)}`, params);
 const reportUrl = (report, params) =>
-	withQuery(`/app/query-report/${encodeURIComponent(report)}`, params);
-const stockLevelsUrl = (code) => withQuery("/app/briskrew-stock-levels", { item_code: code });
-const assetRegisterUrl = (txt) => withQuery("/app/briskrew-asset-register", { txt });
+	withQuery(`/desk/query-report/${encodeURIComponent(report)}`, params);
+const stockLevelsUrl = (code) => withQuery("/desk/briskrew-stock-levels", { item_code: code });
+const assetRegisterUrl = (txt) => withQuery("/desk/briskrew-asset-register", { txt });
 const isModifiedClick = (e) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
 
 function onNav(e, url) {

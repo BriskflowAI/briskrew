@@ -19,6 +19,11 @@ def apply():
 		if (frappe.db.get_single_value(doctype, "app_name") or "") in DEFAULT_NAMES:
 			frappe.db.set_single_value(doctype, "app_name", NAME)
 
+	if frappe.get_meta("System Settings").has_field("default_app"):
+		current_default = frappe.db.get_single_value("System Settings", "default_app") or ""
+		if current_default in {"", "frappe", "erpnext", "hrms"}:
+			frappe.db.set_single_value("System Settings", "default_app", "briskrew")
+
 	# The logo on the sign-in page and at the top of emails. PNG, because many email apps don't show SVG.
 	if not frappe.db.get_single_value("Website Settings", "app_logo"):
 		frappe.db.set_single_value("Website Settings", "app_logo", LOGO)

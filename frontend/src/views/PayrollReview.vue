@@ -343,8 +343,8 @@ const props = defineProps({
 const emit = defineEmits(["title", "actions"]);
 
 const slugify = (dt) => String(dt || "").toLowerCase().trim().replace(/\s+/g, "-");
-const docUrl = (dt, name) => `/app/${slugify(dt)}/${encodeURIComponent(name)}`;
-const peopleUrl = (employee) => `/app/briskrew-people?peek=${encodeURIComponent(employee)}`;
+const docUrl = (dt, name) => `/desk/${slugify(dt)}/${encodeURIComponent(name)}`;
+const peopleUrl = (employee) => `/desk/briskrew-people?peek=${encodeURIComponent(employee)}`;
 const isModifiedClick = (e) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
 
 function onNav(e, url) {

@@ -1,9 +1,10 @@
-/* briskrew Layer 1 Desk Theme — Frappe v16.68.0 Espresso CSS variable mapping
- * Pure CSS only: zero JS overrides. Scoped light surfaces to :root, [data-theme="light"]
- * so [data-theme="dark"] stays legible.
+/* briskrew Layer 1 Desk Theme — Frappe v16.68.0 Espresso CSS + Dock/Sidebar Shell
+ * Pure CSS only: zero JS overrides.
+ * Scoped light surfaces to :root:not([data-theme="dark"]), [data-theme="light"]
+ * so [data-theme="dark"] stays completely legible.
  */
 
-:root,
+:root:not([data-theme="dark"]),
 [data-theme="light"] {
 	/* Typography */
 	--font-stack: var(--brisk-font-sans);
@@ -13,7 +14,7 @@
 	--primary-color: var(--brisk-acc);
 	--subtle-accent: var(--brisk-acc-tint);
 
-	/* Core Surfaces */
+	/* Core Legacy Surfaces */
 	--bg-color: var(--brisk-paper);
 	--fg-color: var(--brisk-surf);
 	--card-bg: var(--brisk-surf);
@@ -22,40 +23,44 @@
 	--control-bg: var(--brisk-paper);
 	--control-bg-on-gray: var(--brisk-surf);
 
-	/* Core Text */
+	/* Core Legacy Text */
 	--text-color: var(--brisk-ink);
+	--text-neutral: var(--brisk-ink);
 	--text-muted: var(--brisk-mut);
-	--text-light: var(--brisk-ink-navtext);
+	--text-light: var(--brisk-mut);
 	--heading-color: var(--brisk-ink);
+	--disabled-text-color: #7882A4;
 
 	/* Borders */
 	--border-color: var(--brisk-line-2);
 	--dark-border-color: var(--brisk-line);
 	--table-border-color: var(--brisk-line-2);
 
-	/* Frappe v16 Espresso Surfaces */
+	/* Frappe v16 Espresso Surfaces (monotonic light -> dark) */
 	--surface-base: var(--brisk-paper);
 	--surface-gray-1: var(--brisk-surf);
 	--surface-gray-2: var(--brisk-paper);
 	--surface-gray-3: var(--brisk-side);
 	--surface-gray-4: var(--brisk-line-2);
 	--surface-gray-5: var(--brisk-line);
-	--surface-gray-6: #C2CBE0;
-	--surface-gray-7: var(--brisk-ink-navtext);
+	--surface-gray-6: #B9C3D9;
+	--surface-gray-7: #7882A4;
 	--surface-gray-8: var(--brisk-mut);
 	--surface-gray-9: var(--brisk-ink-2);
 	--surface-gray-10: var(--brisk-ink);
 	--surface-sidebar: var(--brisk-side);
+	--desk-sidebar-bg: var(--brisk-side);
 	--surface-elevation-1: var(--brisk-surf);
 	--surface-elevation-2: var(--brisk-surf);
 	--surface-elevation-3: var(--brisk-surf);
 
-	/* Frappe v16 Espresso Ink Scale */
-	--ink-gray-1: #FDFDFF;
-	--ink-gray-2: var(--brisk-line-2);
-	--ink-gray-3: var(--brisk-line);
-	--ink-gray-4: var(--brisk-ink-navtext);
-	--ink-gray-5: #7882A4;
+	/* Frappe v16 Espresso Ink Scale (monotonic light -> dark; --ink-base stays white for solid buttons) */
+	--ink-base: #FDFDFF;
+	--ink-gray-1: #E5E9F2;
+	--ink-gray-2: #D5DBE8;
+	--ink-gray-3: #B9C3D9;
+	--ink-gray-4: #8E98B8;
+	--ink-gray-5: #687294;
 	--ink-gray-6: var(--brisk-mut);
 	--ink-gray-7: var(--brisk-ink-2);
 	--ink-gray-8: var(--brisk-ink-nav);
@@ -76,13 +81,19 @@
 	--red-500: var(--brisk-neg);
 	--amber-600: var(--brisk-warn);
 
-	/* Button & Focus Tokens */
+	/* Buttons & Shadows */
 	--btn-primary: var(--brisk-acc);
 	--btn-default-bg: var(--brisk-surf);
 	--btn-default-hover-bg: var(--brisk-side);
 	--shadow-base: var(--brisk-shadow-sm);
 	--shadow-md: var(--brisk-shadow-md);
 	--shadow-lg: var(--brisk-shadow-lg);
+
+	/* Signature Dark-Navy Dock Tokens */
+	--dock-bg: var(--brisk-ink);
+	--dock-ink: #9AA3C7;
+	--dock-ink-hover: #FDFDFF;
+	--dock-ink-active: var(--brisk-lime);
 }
 
 /* Dark mode: keep brand accents legible without forcing light surfaces */
@@ -93,40 +104,157 @@
 	--btn-primary: #6D7EFF;
 	--blue-500: #6D7EFF;
 	--blue-600: #5163F2;
+	--dock-bg: #0A0E24;
+	--dock-ink: #9AA3C7;
+	--dock-ink-hover: #FDFDFF;
+	--dock-ink-active: var(--brisk-lime);
 }
 
-/* Base font smoothing */
+/* Base typography */
 body {
 	font-family: var(--font-stack);
 	-webkit-font-smoothing: antialiased;
 }
 
-/* Light-mode additive Desk polish */
-:root .navbar,
-[data-theme="light"] .navbar {
+/* ------------------------------------------------------------------
+ * Frappe v16.68.0 Dock (Dark-Navy Cobalt & Lime Rail)
+ * ------------------------------------------------------------------ */
+#desk-dock.dock {
+	background: var(--dock-bg);
+	border-right: 1px solid rgba(255, 255, 255, 0.08);
+	box-shadow: 0 8px 28px rgba(14, 20, 51, 0.28);
+}
+
+body.dock-pinned #desk-dock.dock {
+	border-radius: 0;
+	box-shadow: none;
+}
+
+#desk-dock .dock-logo {
+	border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+#desk-dock .dock-logo .header-logo img {
+	border-radius: 8px;
+}
+
+#desk-dock .dock-utilities:not(:empty) {
+	border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+#desk-dock .dock-utilities .dock-item {
+	color: var(--dock-ink);
+	--icon-stroke: currentColor;
+}
+
+#desk-dock .dock-utilities .dock-item:hover,
+#desk-dock .dock-utilities .dock-item:focus-visible {
+	background: rgba(255, 255, 255, 0.1);
+	color: var(--dock-ink-hover);
+}
+
+#desk-dock .dock-utilities .dock-item[aria-expanded="true"] {
+	background: rgba(255, 255, 255, 0.14);
+	color: var(--dock-ink-hover);
+	box-shadow: none;
+}
+
+#desk-dock .dock-item {
+	color: var(--dock-ink);
+	--icon-stroke: currentColor;
+}
+
+#desk-dock .dock-item:hover,
+#desk-dock .dock-item:focus-visible {
+	background: rgba(255, 255, 255, 0.1);
+	color: var(--dock-ink-hover);
+}
+
+#desk-dock .dock-item.active,
+#desk-dock .dock-item[aria-current="page"] {
+	background: rgba(201, 242, 75, 0.16);
+	color: var(--brisk-lime);
+	box-shadow: inset 0 0 0 1px rgba(201, 242, 75, 0.28);
+}
+
+#desk-dock .dock-user-button:hover,
+#desk-dock .dock-user-button.user-menu-active {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+/* ------------------------------------------------------------------
+ * Frappe v16.68.0 Body Sidebar (Tinted Cobalt Context Panel)
+ * ------------------------------------------------------------------ */
+:root:not([data-theme="dark"]) .body-sidebar,
+[data-theme="light"] .body-sidebar {
+	background-color: var(--brisk-side);
+	border-right: 1px solid var(--brisk-line);
+}
+
+:root:not([data-theme="dark"]) .sidebar-header,
+[data-theme="light"] .sidebar-header {
+	border-bottom-color: var(--brisk-line-2);
+}
+
+:root:not([data-theme="dark"]) .sidebar-header .header-title,
+[data-theme="light"] .sidebar-header .header-title {
+	color: var(--brisk-ink);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .section-break .sidebar-item-label,
+[data-theme="light"] .body-sidebar .section-break .sidebar-item-label {
+	color: var(--brisk-mut);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item .item-anchor,
+[data-theme="light"] .body-sidebar .standard-sidebar-item .item-anchor {
+	color: var(--brisk-ink-2);
+	border-radius: var(--brisk-radius-md);
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item:not(.active-sidebar):has(a:not(.section-break)):hover,
+[data-theme="light"] .body-sidebar .standard-sidebar-item:not(.active-sidebar):has(a:not(.section-break)):hover {
+	background-color: rgba(253, 253, 255, 0.72);
+	border-radius: var(--brisk-radius-md);
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item.active-sidebar,
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item .item-anchor.active,
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item [aria-current="page"],
+[data-theme="light"] .body-sidebar .standard-sidebar-item.active-sidebar,
+[data-theme="light"] .body-sidebar .standard-sidebar-item .item-anchor.active,
+[data-theme="light"] .body-sidebar .standard-sidebar-item [aria-current="page"] {
 	background-color: var(--brisk-surf);
-	border-bottom: 1px solid var(--brisk-line-2);
+	color: var(--brisk-acc);
+	font-weight: 600;
+	border-radius: var(--brisk-radius-md);
 	box-shadow: var(--brisk-shadow-sm);
 }
 
-:root .desk-sidebar,
-:root .layout-side-section,
-[data-theme="light"] .desk-sidebar,
-[data-theme="light"] .layout-side-section {
-	background-color: var(--brisk-side);
-	border-right-color: var(--brisk-line-2);
-}
-
-:root .desk-sidebar .standard-sidebar-item.selected,
-[data-theme="light"] .desk-sidebar .standard-sidebar-item.selected {
-	background-color: var(--brisk-acc-tint);
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item.active-sidebar .item-anchor,
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-label,
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon,
+[data-theme="light"] .body-sidebar .standard-sidebar-item.active-sidebar .item-anchor,
+[data-theme="light"] .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-label,
+[data-theme="light"] .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon {
 	color: var(--brisk-acc);
-	font-weight: 600;
+	--icon-stroke: var(--brisk-acc);
 }
 
-:root .page-head,
+/* ------------------------------------------------------------------
+ * Page Head & Navbar
+ * ------------------------------------------------------------------ */
+:root:not([data-theme="dark"]) .navbar,
+[data-theme="light"] .navbar,
+:root:not([data-theme="dark"]) .page-head,
 [data-theme="light"] .page-head {
-	background-color: var(--brisk-paper);
+	background-color: var(--brisk-surf);
 	border-bottom: 1px solid var(--brisk-line-2);
 }
 
@@ -134,9 +262,19 @@ body {
 	font-family: var(--brisk-font-display);
 	font-weight: 700;
 	letter-spacing: -0.02em;
+	color: var(--brisk-ink);
 }
 
-.btn-primary {
+/* ------------------------------------------------------------------
+ * Buttons (Legacy Bootstrap + Frappe v16 Espresso .es-button)
+ * Guarantee high-contrast readable labels on enabled & disabled states
+ * ------------------------------------------------------------------ */
+.btn-primary,
+.es-button[data-variant="solid"]:not([data-theme="red"]) {
+	--bt-solid-bg: var(--brisk-acc);
+	--bt-solid-bg-hover: var(--brisk-acc-hover);
+	--bt-solid-bg-active: #16228A;
+	--bt-solid-fg: #FDFDFF;
 	background-color: var(--brisk-acc);
 	border-color: var(--brisk-acc);
 	color: #FDFDFF;
@@ -146,19 +284,79 @@ body {
 }
 
 .btn-primary:hover,
-.btn-primary:focus-visible {
+.btn-primary:focus-visible,
+.es-button[data-variant="solid"]:not([data-theme="red"]):hover,
+.es-button[data-variant="solid"]:not([data-theme="red"]):focus-visible {
 	background-color: var(--brisk-acc-hover);
 	border-color: var(--brisk-acc-hover);
 	color: #FDFDFF;
 }
 
+.btn-primary:disabled,
+.btn-primary.disabled,
+.es-button[data-variant="solid"]:not([data-theme="red"]):disabled,
+.es-button[data-variant="solid"]:not([data-theme="red"])[aria-disabled="true"] {
+	background-color: var(--brisk-acc);
+	border-color: var(--brisk-acc);
+	color: #FDFDFF;
+	opacity: 0.48;
+}
+
 .btn-primary:focus-visible,
+.es-button:focus-visible,
 .form-control:focus-visible {
 	outline: 2px solid var(--brisk-acc);
 	outline-offset: 2px;
 }
 
-:root .frappe-card,
+/* ------------------------------------------------------------------
+ * Form Tabs & Espresso Tabs (fix invisible active tab)
+ * ------------------------------------------------------------------ */
+:root:not([data-theme="dark"]) .form-tabs-list,
+[data-theme="light"] .form-tabs-list {
+	background-color: var(--brisk-surf);
+	border-bottom: 1px solid var(--brisk-line-2);
+}
+
+:root:not([data-theme="dark"]) .form-tabs-list .nav-item .nav-link,
+[data-theme="light"] .form-tabs-list .nav-item .nav-link {
+	color: var(--brisk-mut);
+	background-color: transparent;
+	font-weight: 500;
+}
+
+:root:not([data-theme="dark"]) .form-tabs-list .nav-item .nav-link:hover,
+[data-theme="light"] .form-tabs-list .nav-item .nav-link:hover {
+	color: var(--brisk-ink);
+}
+
+:root:not([data-theme="dark"]) .form-tabs-list .nav-item .nav-link.active,
+[data-theme="light"] .form-tabs-list .nav-item .nav-link.active {
+	color: var(--brisk-ink) !important;
+	font-weight: 600;
+	border-bottom: 2px solid var(--brisk-acc) !important;
+}
+
+:root:not([data-theme="dark"]) .es-tabs__tab,
+[data-theme="light"] .es-tabs__tab {
+	color: var(--brisk-mut);
+}
+
+:root:not([data-theme="dark"]) .es-tabs__tab[data-state="active"],
+[data-theme="light"] .es-tabs__tab[data-state="active"] {
+	color: var(--brisk-ink);
+	font-weight: 600;
+}
+
+:root:not([data-theme="dark"]) .es-tabs__indicator,
+[data-theme="light"] .es-tabs__indicator {
+	background-color: var(--brisk-acc);
+}
+
+/* ------------------------------------------------------------------
+ * Cards, Lists & Form Sections
+ * ------------------------------------------------------------------ */
+:root:not([data-theme="dark"]) .frappe-card,
 [data-theme="light"] .frappe-card {
 	background-color: var(--brisk-surf);
 	border: 1px solid var(--brisk-line-2);
@@ -166,37 +364,38 @@ body {
 	box-shadow: var(--brisk-shadow-sm);
 }
 
-:root .list-row-container,
+:root:not([data-theme="dark"]) .list-row-container,
 [data-theme="light"] .list-row-container {
 	border-bottom-color: var(--brisk-line-2);
 	transition: background-color 100ms ease;
 }
 
-:root .list-row-container:hover,
+:root:not([data-theme="dark"]) .list-row-container:hover,
 [data-theme="light"] .list-row-container:hover {
 	background-color: var(--brisk-paper);
 }
 
-:root .form-section,
+:root:not([data-theme="dark"]) .form-section,
 [data-theme="light"] .form-section {
 	border-color: var(--brisk-line-2);
 }
 
-:root .form-section .section-head,
+:root:not([data-theme="dark"]) .form-section .section-head,
 [data-theme="light"] .form-section .section-head {
 	color: var(--brisk-ink);
 	font-weight: 600;
 	letter-spacing: -0.01em;
 }
 
-/* Signature lime accent bar on active page head / brand badge */
 [data-page-route^="briskrew-"] .page-head {
 	border-bottom: 2px solid var(--brisk-line-2);
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.btn-primary,
-	.list-row-container {
+	.es-button,
+	.list-row-container,
+	#desk-dock .dock-item {
 		transition: none !important;
 	}
 }

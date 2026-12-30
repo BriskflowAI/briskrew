@@ -152,7 +152,7 @@
 						<tr class="bg-paper">
 							<th :class="th">{{ __("Item") }}</th>
 							<th :class="th">{{ __("Warehouse") }}</th>
-							<th :class="[th, 'w-[220px]']">{{ __("In stock") }}</th>
+							<th :class="[th, 'w-[145px]']">{{ __("In stock") }}</th>
 							<th :class="[th, 'text-right']">{{ __("Reserved") }}</th>
 							<th :class="[th, 'text-right']">{{ __("Projected") }}</th>
 							<th :class="[th, 'text-right']">{{ __("Reorder at") }}</th>
@@ -194,7 +194,7 @@
 							<td :class="td">{{ r.warehouse }}</td>
 							<td :class="td">
 								<div class="flex items-center gap-2">
-									<span class="w-16 text-right font-semibold tabular-nums">{{
+									<span class="w-10 text-right font-semibold tabular-nums">{{
 										qty(r.actual_qty)
 									}}</span>
 									<span class="text-[12px] text-mut">{{ r.stock_uom }}</span>
@@ -232,7 +232,7 @@
 							<td :class="[td, 'text-right tabular-nums']">
 								{{ money(r.actual_qty * r.valuation_rate, summary?.currency) }}
 							</td>
-							<td :class="[td, 'text-right']">
+							<td :class="[td, 'text-right whitespace-nowrap']">
 								<a
 									:href="
 										newDocUrl('Stock Entry', {
@@ -312,9 +312,9 @@ function withQuery(path, params) {
 	const qs = new URLSearchParams(entries.map(([k, v]) => [k, String(v)])).toString();
 	return `${path}?${qs}`;
 }
-const listUrl = (dt, params) => withQuery(`/app/${slugify(dt)}`, params);
-const newDocUrl = (dt, params) => withQuery(`/app/${slugify(dt)}/new-${slugify(dt)}`, params);
-const itemProfileUrl = (code) => `/app/briskrew-item-profile/${encodeURIComponent(code)}`;
+const listUrl = (dt, params) => withQuery(`/desk/${slugify(dt)}`, params);
+const newDocUrl = (dt, params) => withQuery(`/desk/${slugify(dt)}/new-${slugify(dt)}`, params);
+const itemProfileUrl = (code) => `/desk/briskrew-item-profile/${encodeURIComponent(code)}`;
 const isModifiedClick = (e) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
 
 function onNav(e, url) {
@@ -360,8 +360,8 @@ const sorts = [
 const selectCls =
 	"h-9 w-full rounded-lg border border-line bg-surf py-0 pl-3 pr-8 text-[13.5px] text-ink focus:border-acc focus:ring-1 focus:ring-acc";
 const th =
-	"px-3 py-2.5 text-left text-[11.5px] font-semibold uppercase tracking-[0.08em] text-mut whitespace-nowrap";
-const td = "px-3 py-2.5 align-top whitespace-nowrap";
+	"px-2 py-2.5 text-left text-[11px] font-semibold uppercase tracking-[0.06em] text-mut whitespace-nowrap";
+const td = "px-2 py-2.5 align-top";
 
 const warehouse = ref(props.query?.warehouse || "");
 const itemGroup = ref(props.query?.item_group || "");

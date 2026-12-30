@@ -3,7 +3,7 @@
 		<!-- Queue -->
 		<section
 			:aria-label="__('Requests')"
-			class="w-full shrink-0 flex-col gap-3 border-r border-line bg-paper px-3.5 pt-5 md:flex md:w-[340px]"
+			class="w-full shrink-0 flex-col gap-3 border-r border-line bg-paper px-3 pt-5 md:flex md:w-[260px] 2xl:w-[320px]"
 			:class="phoneDetail ? 'hidden' : 'flex'"
 		>
 			<div class="flex items-baseline gap-2.5 px-2">
@@ -372,7 +372,7 @@
 
 				<div
 					v-if="ctx"
-					class="flex flex-wrap items-center gap-2 border-t border-line bg-surf px-4 py-3 md:px-11 md:py-3.5"
+					class="flex flex-wrap items-center gap-2 border-t border-line bg-surf px-4 py-3 2xl:px-8 2xl:py-3.5"
 				>
 					<button
 						type="button"
@@ -416,7 +416,7 @@
 		<aside
 			v-if="current && ctx"
 			:aria-label="__('About the requester')"
-			class="hidden w-[290px] lg:flex shrink-0 flex-col gap-5 overflow-y-auto border-l border-line bg-surf px-5 py-6"
+			class="hidden w-[270px] 2xl:flex shrink-0 flex-col gap-5 overflow-y-auto border-l border-line bg-surf px-5 py-6"
 		>
 			<div class="flex items-center gap-3">
 				<Avatar :label="ctx.employee.employee_name" :size="46" />

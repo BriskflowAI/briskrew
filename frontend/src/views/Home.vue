@@ -112,22 +112,22 @@
 										: 'bg-paper'
 								"
 							>
-								<div class="flex items-baseline justify-between gap-1 px-1">
-									<span class="flex items-baseline gap-1.5">
+								<div class="flex flex-wrap items-center justify-between gap-1 px-0.5">
+									<span class="flex items-baseline gap-1">
 										<span
 											class="text-[11px] font-semibold uppercase tracking-wider"
 											:class="d.today ? 'text-acc' : 'text-mut'"
 											>{{ d.dow }}</span
 										>
 										<span
-											class="font-display text-[22px] font-bold leading-none"
+											class="font-display text-[20px] font-bold leading-none"
 											:class="d.today ? 'text-acc' : 'text-ink'"
 											>{{ d.dom }}</span
 										>
 									</span>
 									<span
 										v-if="d.today"
-										class="rounded-full bg-acc px-2 py-0.5 text-[10.5px] font-semibold text-surf"
+										class="w-fit shrink-0 whitespace-nowrap rounded-full bg-acc px-1.5 py-0.5 text-[10px] font-semibold leading-none text-surf"
 										>{{ __("Today") }}</span
 									>
 								</div>
