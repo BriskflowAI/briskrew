@@ -161,7 +161,7 @@
 						{{ current.kind }} {{ __("request · sent") }} {{ ago(current.creation) }}
 						{{ __("ago") }}
 					</div>
-					<h2 class="mt-3 max-w-[640px] text-[28px] leading-[1.05] md:text-[40px]">
+					<h2 class="mt-3 max-w-[640px] text-[26px] font-bold leading-[1.08] tracking-[-0.025em] md:text-[34px]">
 						{{ headline }}
 					</h2>
 					<p

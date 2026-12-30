@@ -20,8 +20,8 @@ export default {
 					warn: { DEFAULT: "#8A5700", tint: "#FFEFC4", bar: "#E9A23B" },
 				},
 				fontFamily: {
-					display: ["'Geist Variable'", "system-ui", "sans-serif"],
-					body: ["'Geist Variable'", "system-ui", "sans-serif"],
+					display: ["'Geist Variable'", "'Geist'", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
+					body: ["'Geist Variable'", "'Geist'", "-apple-system", "BlinkMacSystemFont", "system-ui", "sans-serif"],
 				},
 				borderRadius: {
 					none: "0px",

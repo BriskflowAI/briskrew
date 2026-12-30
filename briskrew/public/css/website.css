@@ -1,5 +1,4 @@
 /* briskrew look for Frappe's sign-in pages. Styles only: the pages and their logic are Frappe's. */
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400..800&display=swap");
 
 body[data-path="login"],
 body[data-path="update-password"] {
@@ -15,7 +14,9 @@ body[data-path="update-password"] {
 	--bk-lime: #c9f24b;
 	background: var(--bk-paper);
 	color: var(--bk-ink);
-	font-family: Geist, system-ui, sans-serif;
+	font-family: var(--brisk-font-sans);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 /* The card */
@@ -46,7 +47,7 @@ body[data-path="login"] .page-card .app-logo {
 }
 body[data-path="login"] .page-card h4,
 body[data-path="update-password"] .page-card h4 {
-	font-family: Geist, system-ui, sans-serif;
+	font-family: var(--brisk-font-display);
 	font-size: 28px;
 	font-weight: 800;
 	letter-spacing: -0.02em;

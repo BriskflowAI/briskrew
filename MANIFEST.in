@@ -15,4 +15,5 @@ recursive-include briskrew *.png
 recursive-include briskrew *.py
 recursive-include briskrew *.svg
 recursive-include briskrew *.txt
+recursive-include briskrew *.woff2
 recursive-exclude briskrew *.pyc

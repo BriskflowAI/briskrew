@@ -1,4 +1,3 @@
-import "@fontsource-variable/geist";
 import "../index.css";
 
 import { mountVueIsland } from "@framework/ui/island";

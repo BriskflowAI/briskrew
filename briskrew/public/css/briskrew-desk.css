@@ -91,7 +91,7 @@
 
 	/* Signature Dark-Navy Dock Tokens */
 	--dock-bg: var(--brisk-ink);
-	--dock-ink: #9AA3C7;
+	--dock-ink: var(--brisk-ink-navtext);
 	--dock-ink-hover: #FDFDFF;
 	--dock-ink-active: var(--brisk-lime);
 }
@@ -110,10 +110,21 @@
 	--dock-ink-active: var(--brisk-lime);
 }
 
-/* Base typography */
+/* ------------------------------------------------------------------
+ * Base Typography (self-hosted Geist Variable across all Desk chrome)
+ * ------------------------------------------------------------------ */
+html,
+body,
+input,
+select,
+textarea,
+button {
+	font-family: var(--brisk-font-sans);
+}
+
 body {
-	font-family: var(--font-stack);
 	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 /* ------------------------------------------------------------------
@@ -131,30 +142,31 @@ body.dock-pinned #desk-dock.dock {
 }
 
 #desk-dock .dock-logo {
-	border-bottom-color: rgba(255, 255, 255, 0.1);
+	border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 #desk-dock .dock-logo .header-logo img {
-	border-radius: 8px;
+	border-radius: 10px;
 }
 
 #desk-dock .dock-utilities:not(:empty) {
-	border-bottom-color: rgba(255, 255, 255, 0.1);
+	border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 #desk-dock .dock-utilities .dock-item {
 	color: var(--dock-ink);
 	--icon-stroke: currentColor;
+	border-radius: 10px;
 }
 
 #desk-dock .dock-utilities .dock-item:hover,
 #desk-dock .dock-utilities .dock-item:focus-visible {
-	background: rgba(255, 255, 255, 0.1);
+	background: rgba(31, 39, 80, 0.65);
 	color: var(--dock-ink-hover);
 }
 
 #desk-dock .dock-utilities .dock-item[aria-expanded="true"] {
-	background: rgba(255, 255, 255, 0.14);
+	background: var(--brisk-ink-nav);
 	color: var(--dock-ink-hover);
 	box-shadow: none;
 }
@@ -162,28 +174,39 @@ body.dock-pinned #desk-dock.dock {
 #desk-dock .dock-item {
 	color: var(--dock-ink);
 	--icon-stroke: currentColor;
+	border-radius: 10px;
 }
 
 #desk-dock .dock-item:hover,
 #desk-dock .dock-item:focus-visible {
-	background: rgba(255, 255, 255, 0.1);
+	background: rgba(31, 39, 80, 0.65);
 	color: var(--dock-ink-hover);
 }
 
 #desk-dock .dock-item.active,
 #desk-dock .dock-item[aria-current="page"] {
-	background: rgba(201, 242, 75, 0.16);
+	background: var(--brisk-ink-nav);
 	color: var(--brisk-lime);
-	box-shadow: inset 0 0 0 1px rgba(201, 242, 75, 0.28);
+	box-shadow: none;
+}
+
+#desk-dock .dock-user-button .avatar,
+#desk-dock .dock-user-button .avatar-frame,
+#desk-dock .dock-user-button .standard-image {
+	border-radius: 9999px;
+	box-shadow: 0 0 0 2px var(--brisk-lime);
 }
 
 #desk-dock .dock-user-button:hover,
 #desk-dock .dock-user-button.user-menu-active {
-	background: rgba(255, 255, 255, 0.1);
+	background: rgba(31, 39, 80, 0.65);
+	border-radius: 10px;
 }
 
 /* ------------------------------------------------------------------
  * Frappe v16.68.0 Body Sidebar (Tinted Cobalt Context Panel)
+ * Matches the previous /flow ContextSidebar: crisp uppercase kickers,
+ * minimal 6px square dots, white active pill with bold ink text.
  * ------------------------------------------------------------------ */
 :root:not([data-theme="dark"]) .body-sidebar,
 [data-theme="light"] .body-sidebar {
@@ -193,35 +216,69 @@ body.dock-pinned #desk-dock.dock {
 
 :root:not([data-theme="dark"]) .sidebar-header,
 [data-theme="light"] .sidebar-header {
-	border-bottom-color: var(--brisk-line-2);
+	border-bottom-color: transparent;
 }
 
 :root:not([data-theme="dark"]) .sidebar-header .header-title,
 [data-theme="light"] .sidebar-header .header-title {
 	color: var(--brisk-ink);
+	font-family: var(--brisk-font-display);
+	font-size: 16.5px;
 	font-weight: 700;
-	letter-spacing: -0.015em;
+	letter-spacing: -0.02em;
 }
 
-:root:not([data-theme="dark"]) .body-sidebar .section-break .sidebar-item-label,
-[data-theme="light"] .body-sidebar .section-break .sidebar-item-label {
+:root:not([data-theme="dark"]) .body-sidebar .section-item:not(:first-child),
+[data-theme="light"] .body-sidebar .section-item:not(:first-child) {
+	margin-top: 14px;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item .section-break .sidebar-item-label,
+[data-theme="light"] .body-sidebar .standard-sidebar-item .section-break .sidebar-item-label {
 	color: var(--brisk-mut);
 	font-size: 11px;
 	font-weight: 700;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
+	margin-left: 0;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item .sidebar-item-label,
+[data-theme="light"] .body-sidebar .standard-sidebar-item .sidebar-item-label {
+	font-size: 13.5px;
+	font-weight: 500;
+	letter-spacing: -0.005em;
+	margin-left: 8px;
 }
 
 :root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item .item-anchor,
 [data-theme="light"] .body-sidebar .standard-sidebar-item .item-anchor {
 	color: var(--brisk-ink-2);
-	border-radius: var(--brisk-radius-md);
+	height: 30px;
+	border-radius: 7px;
+}
+
+/* Replace default gray "list" icons (≡) on DocType/Page items with crisp 6px dots. */
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item .sidebar-item-icon[item-icon="list"],
+[data-theme="light"] .body-sidebar .standard-sidebar-item .sidebar-item-icon[item-icon="list"] {
+	width: 6px;
+	height: 6px;
+	min-width: 6px;
+	margin: 0 2px;
+	border-radius: 2px;
+	background-color: var(--brisk-line);
+	flex-shrink: 0;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item .sidebar-item-icon[item-icon="list"] svg,
+[data-theme="light"] .body-sidebar .standard-sidebar-item .sidebar-item-icon[item-icon="list"] svg {
+	display: none;
 }
 
 :root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item:not(.active-sidebar):has(a:not(.section-break)):hover,
 [data-theme="light"] .body-sidebar .standard-sidebar-item:not(.active-sidebar):has(a:not(.section-break)):hover {
 	background-color: rgba(253, 253, 255, 0.72);
-	border-radius: var(--brisk-radius-md);
+	border-radius: 7px;
 }
 
 :root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item.active-sidebar,
@@ -231,20 +288,29 @@ body.dock-pinned #desk-dock.dock {
 [data-theme="light"] .body-sidebar .standard-sidebar-item .item-anchor.active,
 [data-theme="light"] .body-sidebar .standard-sidebar-item [aria-current="page"] {
 	background-color: var(--brisk-surf);
-	color: var(--brisk-acc);
+	color: var(--brisk-ink);
 	font-weight: 600;
-	border-radius: var(--brisk-radius-md);
-	box-shadow: var(--brisk-shadow-sm);
+	border-radius: 7px;
+	box-shadow: inset 0 0 0 1px var(--brisk-line);
 }
 
 :root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item.active-sidebar .item-anchor,
 :root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-label,
-:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon,
 [data-theme="light"] .body-sidebar .standard-sidebar-item.active-sidebar .item-anchor,
-[data-theme="light"] .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-label,
+[data-theme="light"] .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-label {
+	color: var(--brisk-ink);
+	font-weight: 600;
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon,
 [data-theme="light"] .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon {
 	color: var(--brisk-acc);
 	--icon-stroke: var(--brisk-acc);
+}
+
+:root:not([data-theme="dark"]) .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon[item-icon="list"],
+[data-theme="light"] .body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon[item-icon="list"] {
+	background-color: var(--brisk-acc);
 }
 
 /* ------------------------------------------------------------------
@@ -255,7 +321,7 @@ body.dock-pinned #desk-dock.dock {
 :root:not([data-theme="dark"]) .page-head,
 [data-theme="light"] .page-head {
 	background-color: var(--brisk-surf);
-	border-bottom: 1px solid var(--brisk-line-2);
+	border-bottom: 1px solid var(--brisk-line);
 }
 
 .page-head .title-text {
@@ -310,12 +376,23 @@ body.dock-pinned #desk-dock.dock {
 }
 
 /* ------------------------------------------------------------------
- * Form Tabs & Espresso Tabs (fix invisible active tab)
+ * Form Tabs & Espresso Tabs (matches previous /flow bold dark tab bar)
  * ------------------------------------------------------------------ */
 :root:not([data-theme="dark"]) .form-tabs-list,
 [data-theme="light"] .form-tabs-list {
 	background-color: var(--brisk-surf);
-	border-bottom: 1px solid var(--brisk-line-2);
+	border-bottom: 1px solid var(--brisk-line);
+}
+
+:root:not([data-theme="dark"]) .form-tabs-list .form-tabs,
+[data-theme="light"] .form-tabs-list .form-tabs {
+	gap: 20px;
+	padding: 0 20px;
+}
+
+:root:not([data-theme="dark"]) .form-tabs-list .nav-item,
+[data-theme="light"] .form-tabs-list .nav-item {
+	margin: 0 !important;
 }
 
 :root:not([data-theme="dark"]) .form-tabs-list .nav-item .nav-link,
@@ -323,6 +400,10 @@ body.dock-pinned #desk-dock.dock {
 	color: var(--brisk-mut);
 	background-color: transparent;
 	font-weight: 500;
+	font-size: 13px;
+	margin: 0 !important;
+	padding: 10px 2px;
+	white-space: nowrap;
 }
 
 :root:not([data-theme="dark"]) .form-tabs-list .nav-item .nav-link:hover,
@@ -334,7 +415,7 @@ body.dock-pinned #desk-dock.dock {
 [data-theme="light"] .form-tabs-list .nav-item .nav-link.active {
 	color: var(--brisk-ink) !important;
 	font-weight: 600;
-	border-bottom: 2px solid var(--brisk-acc) !important;
+	border-bottom: 2px solid var(--brisk-ink) !important;
 }
 
 :root:not([data-theme="dark"]) .es-tabs__tab,
@@ -350,16 +431,128 @@ body.dock-pinned #desk-dock.dock {
 
 :root:not([data-theme="dark"]) .es-tabs__indicator,
 [data-theme="light"] .es-tabs__indicator {
-	background-color: var(--brisk-acc);
+	background-color: var(--brisk-ink);
 }
 
 /* ------------------------------------------------------------------
- * Cards, Lists & Form Sections
+ * Native Desk Forms (Paper canvas + white rounded section cards + crisp inputs)
+ * ------------------------------------------------------------------ */
+:root:not([data-theme="dark"]) body[data-route^="Form"] .page-body,
+[data-theme="light"] body[data-route^="Form"] .page-body,
+:root:not([data-theme="dark"]) body[data-route^="Form"] .layout-main-section-wrapper,
+[data-theme="light"] body[data-route^="Form"] .layout-main-section-wrapper,
+:root:not([data-theme="dark"]) body[data-route^="Form"] .layout-main-section,
+[data-theme="light"] body[data-route^="Form"] .layout-main-section,
+:root:not([data-theme="dark"]) body[data-route^="Form"] .std-form-layout > .form-layout > .form-page,
+[data-theme="light"] body[data-route^="Form"] .std-form-layout > .form-layout > .form-page,
+:root:not([data-theme="dark"]) body[data-route^="Form"] .form-layout,
+[data-theme="light"] body[data-route^="Form"] .form-layout {
+	background-color: var(--brisk-paper);
+	border: none;
+	box-shadow: none;
+}
+
+:root:not([data-theme="dark"]) body[data-route^="Form"] .std-form-layout > .form-layout > .form-page,
+[data-theme="light"] body[data-route^="Form"] .std-form-layout > .form-layout > .form-page {
+	padding: 16px 20px 28px;
+}
+
+:root:not([data-theme="dark"]) body[data-route^="Form"] .form-page .form-section:not(.empty-section),
+[data-theme="light"] body[data-route^="Form"] .form-page .form-section:not(.empty-section) {
+	background-color: var(--brisk-surf);
+	border: 1px solid var(--brisk-line);
+	border-radius: 14px;
+	padding: 14px 20px 16px;
+	margin-bottom: 14px;
+	box-shadow: var(--brisk-shadow-sm);
+}
+
+:root:not([data-theme="dark"]) body[data-route^="Form"] .form-page .form-section.hide-border,
+[data-theme="light"] body[data-route^="Form"] .form-page .form-section.hide-border {
+	border: 1px solid var(--brisk-line);
+}
+
+:root:not([data-theme="dark"]) .form-section .section-head,
+[data-theme="light"] .form-section .section-head {
+	color: var(--brisk-ink);
+	font-family: var(--brisk-font-display);
+	font-weight: 700;
+	font-size: 14.5px;
+	letter-spacing: -0.015em;
+	padding: 4px 0 8px;
+}
+
+:root:not([data-theme="dark"]) .form-section .section-body:first-child,
+[data-theme="light"] .form-section .section-body:first-child {
+	margin-top: 0;
+}
+
+:root:not([data-theme="dark"]) .form-section .control-label,
+[data-theme="light"] .form-section .control-label {
+	color: var(--brisk-ink-2);
+	font-size: 12.5px;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+:root:not([data-theme="dark"]) .form-section .control-input .form-control,
+:root:not([data-theme="dark"]) .form-section .control-input .input-with-feedback,
+[data-theme="light"] .form-section .control-input .form-control,
+[data-theme="light"] .form-section .control-input .input-with-feedback {
+	background-color: var(--brisk-paper);
+	border: 1px solid var(--brisk-line);
+	border-radius: 8px;
+	color: var(--brisk-ink);
+	min-height: 36px;
+	box-shadow: none;
+	transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+:root:not([data-theme="dark"]) .form-section .like-disabled-input,
+[data-theme="light"] .form-section .like-disabled-input {
+	background-color: transparent;
+	border: 1px solid transparent;
+	color: var(--brisk-ink);
+	padding-left: 0;
+	min-height: 30px;
+	display: flex;
+	align-items: center;
+	box-shadow: none;
+}
+
+:root:not([data-theme="dark"]) .form-section .control-input .form-control:focus,
+:root:not([data-theme="dark"]) .form-section .control-input .input-with-feedback:focus,
+[data-theme="light"] .form-section .control-input .form-control:focus,
+[data-theme="light"] .form-section .control-input .input-with-feedback:focus {
+	background-color: var(--brisk-surf);
+	border-color: var(--brisk-acc);
+	box-shadow: 0 0 0 3px var(--brisk-acc-tint);
+	outline: none;
+}
+
+/* Keep form right sidebar clean on paper canvas */
+:root:not([data-theme="dark"]) body[data-route^="Form"] .layout-side-section,
+[data-theme="light"] body[data-route^="Form"] .layout-side-section {
+	background-color: var(--brisk-paper);
+	border-left: 1px solid var(--brisk-line);
+}
+
+:root:not([data-theme="dark"]) body[data-route^="Form"] .layout-side-section .sidebar-label,
+[data-theme="light"] body[data-route^="Form"] .layout-side-section .sidebar-label {
+	color: var(--brisk-mut);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------
+ * Cards & Lists
  * ------------------------------------------------------------------ */
 :root:not([data-theme="dark"]) .frappe-card,
 [data-theme="light"] .frappe-card {
 	background-color: var(--brisk-surf);
-	border: 1px solid var(--brisk-line-2);
+	border: 1px solid var(--brisk-line);
 	border-radius: var(--brisk-radius-lg);
 	box-shadow: var(--brisk-shadow-sm);
 }
@@ -375,27 +568,48 @@ body.dock-pinned #desk-dock.dock {
 	background-color: var(--brisk-paper);
 }
 
-:root:not([data-theme="dark"]) .form-section,
-[data-theme="light"] .form-section {
-	border-color: var(--brisk-line-2);
-}
-
-:root:not([data-theme="dark"]) .form-section .section-head,
-[data-theme="light"] .form-section .section-head {
-	color: var(--brisk-ink);
-	font-weight: 600;
-	letter-spacing: -0.01em;
+/* ------------------------------------------------------------------
+ * Vue Island Pages: flush paper canvas + compact top bar
+ * ------------------------------------------------------------------ */
+[data-page-route^="briskrew-"] {
+	--page-head-height: 48px;
 }
 
 [data-page-route^="briskrew-"] .page-head {
-	border-bottom: 2px solid var(--brisk-line-2);
+	min-height: 48px;
+	border-bottom: 1px solid var(--brisk-line);
+}
+
+[data-page-route^="briskrew-"] .page-head .page-head-content {
+	height: 48px;
+	padding: 6px 12px;
+}
+
+[data-page-route^="briskrew-"] .page-body,
+[data-page-route^="briskrew-"] .page-body .container,
+[data-page-route^="briskrew-"] .layout-main,
+[data-page-route^="briskrew-"] .layout-main-section-wrapper,
+[data-page-route^="briskrew-"] .layout-main-section,
+[data-page-route^="briskrew-"] .page-content {
+	background-color: var(--brisk-paper);
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	max-width: none;
+}
+
+[data-page-route^="briskrew-"] .layout-main-section-wrapper {
+	margin: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.btn-primary,
 	.es-button,
 	.list-row-container,
-	#desk-dock .dock-item {
+	#desk-dock .dock-item,
+	.form-section .control-input .form-control,
+	.form-section .control-input .input-with-feedback {
 		transition: none !important;
 	}
 }

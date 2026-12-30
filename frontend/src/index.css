@@ -5,6 +5,9 @@
 @layer base {
 	:host {
 		@apply font-body text-ink antialiased;
+		font-family: "Geist Variable", "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
 	}
 	h1,
 	h2,
